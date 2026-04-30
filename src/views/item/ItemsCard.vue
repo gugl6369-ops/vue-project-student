@@ -58,6 +58,7 @@ const props = defineProps({
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   color: #3a6e70;
   transition: 0.3s;
+  text-decoration: none;
 }
 
 </style>

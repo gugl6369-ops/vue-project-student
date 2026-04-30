@@ -10,9 +10,9 @@ const router = createRouter({
       component: HomeView,
     },
     {
-      path: '/card/:cardId',
+      path: '/card/:number',
       name: 'card',
-      component: () => "@/views/work/ViewWork.vue",
+      component: () => import("@/views/work/ViewWork.vue"),
     },
   ],
 })
