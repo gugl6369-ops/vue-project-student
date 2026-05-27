@@ -1,20 +1,29 @@
 <script setup lang="ts">
 import {useRoute} from "vue-router";
 import {content} from "@/utilites/content-work.ts";
+import TabContent from "@/views/item/TabContent.vue";
+import {ref} from "vue";
 
 const route = useRoute()
 const number = route.params.number
 
 const contentWork = content[`work` + number]
+
+const currentWork = ref<number>(2)
+
+const updateCurrentWork = (level: number) => {
+  currentWork.value = level
+}
 </script>
 
 <template>
   <section class="section">
-    <h2>Работа №{{number}}</h2>
+    <h2 class="text-[#516667] text-2xl">Работа №{{number}}</h2>
     <div class="content">
-      <div class="content_left">
+      <div class="content_left"
+           v-if="contentWork && contentWork.exercises.length > 1"
+      >
         <div
-          v-if="contentWork"
           class="work_content"
         >
           <h5  class="content_left-title">Задание</h5>
@@ -22,14 +31,30 @@ const contentWork = content[`work` + number]
             <button
               v-for="item in contentWork.exercises"
               class="button"
+              :style="{'--ActiveCurrentWork': item.id + 1 === currentWork ? '#285759' : 'white',
+                      'backgroundColor': item.id + 1 === currentWork ? '#285759' : 'white' }"
+              @click="updateCurrentWork(item.id + 1)"
             >
-              <p class="title_button">{{ item.id }}</p>
+              <p
+                class="title_button"
+                :style="{'color': item.id + 1 === currentWork ? 'white' : ''}"
+              >
+                {{ item.id }}
+              </p>
             </button>
           </div>
         </div>
       </div>
       <div>
+      <tab-content
+        v-if="contentWork"
+        :variant = "1"
+        :text = "contentWork.exercises.map(i => i.text)[currentWork - 2]"
+        :number = "currentWork - 1"
+        :code = "contentWork.exercises.map(i => i.code)[currentWork - 2]"
+        :shem = "contentWork.exercises.map(i => i.img)[currentWork - 2]"
 
+      />
       </div>
     </div>
   </section>
@@ -44,7 +69,7 @@ const contentWork = content[`work` + number]
 }
 .content{
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   padding: 30px 0;
 }
 .content_left{
@@ -70,9 +95,10 @@ const contentWork = content[`work` + number]
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: white;
+    background-color: var(--ActiveCurrentWork);
     border-radius: 10rem;
     z-index: -2;
+    transition: 0.3s;
   }
   &:before {
     content: '';
@@ -100,13 +126,14 @@ const contentWork = content[`work` + number]
 .title_button{
   font-size: 20px;
   color: #3a6e70;
+  transition: 0.3s;
 }
 .content_list{
   width: 100%;
   padding: 10px;
   display: grid;
   gap: 10px;
-  grid-template-rows: 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
 }
 .work_content{
   width: 100%;

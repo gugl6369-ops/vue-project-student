@@ -1,13 +1,13 @@
 <script setup lang="ts">
 
-const props = defineProps({
-  number: Number,
-})
+const props = defineProps<{
+  number: number,
+}>()
 
 </script>
 
 <template>
-  <router-link :to="`/card/${props.number}`">
+  <router-link style="text-decoration: none" :to="`/card/${props.number}`">
     <article class="card">
       <h3 class="title">Работа №{{ number }}</h3>
     </article>
